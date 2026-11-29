@@ -42,7 +42,7 @@ Zero of the L1 deterministic gates are operational for builder evaluation.
 | Claim | Status |
 |---|---|
 | The specification is internally consistent (contiguous sections, resolvable cross-references, well-formed tables) | Verified by automated structural check of the published edition |
-| The published edition contains no private identifiers | Verified by a 60-token scan of the published edition: 0 hits |
+| The published edition contains no private identifiers | Verified by a 54-token scan of all 15 committed files: 0 hits. Generic terms retained after individual review are listed in the audit history |
 | The design works | **Unverified.** Nothing has been built or run |
 | The surveyed prior projects' licences | Verified where a repository exists; RigorBench unverified, AgentBench ambiguous |
 | Vendor performance numbers | Unverified vendor claims about their own platform; used nowhere as targets |

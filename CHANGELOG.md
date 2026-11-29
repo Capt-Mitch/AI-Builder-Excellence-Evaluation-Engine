@@ -68,4 +68,4 @@ Initial specification: 15-task target suite, three-task pilot, grading layers, s
 
 ## Public edition — 2026-11-29
 
-The specification was published in this repository as a sanitized public edition of v1.8: private paths, machine identifiers, record identifiers, internal counts and sizes, and the identity of private providers and the model were replaced with generic labels or explicit `(withheld)` markers. No rule was removed. No licence was published because none has been chosen.
+The specification was published in this repository as a sanitized public edition of v1.8: private paths, machine identifiers, record identifiers, internal counts and sizes, and the identity of private providers and the model were replaced with generic labels or explicit `(withheld)` markers. No rule was removed. No licence was published because none has been chosen. Publication-day corrections (2026-11-29): the audit history and status pages now state the identifier-scan procedure precisely — a broad 60-token pass followed by a 54-token pass over the committed files, with the handful of generic terms retained after review listed explicitly.
