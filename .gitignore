@@ -1,0 +1,15 @@
+# This repository is design-only. These patterns anticipate the evidence
+# store and local artefacts described in the specification (§8, §30) so that
+# if an implementation is ever authorized, trial data cannot be committed by
+# accident. No implementation exists yet.
+
+data/
+*.sqlite3
+*.db
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.local
+*.log
