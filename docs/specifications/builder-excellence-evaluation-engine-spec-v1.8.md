@@ -19,7 +19,7 @@ This repository holds the **public edition** of the specification. The internal,
 | Item | Value |
 |---|---|
 | Internal source version | v1.8, dated 2026-11-29 |
-| Internal source identity | 248965 bytes, 2465 lines, SHA-256 `b450b50badd085b7427c8a21e7db24a18d321581237c5041d85346fd3d8a1fd4` |
+| Internal source identity | Withheld. The internal master's byte count, line count, and hash are deliberately not published: publishing them would let anyone identify and fingerprint the private master document. The internal version number and date are published. |
 | What was changed for publication | Redaction only: private filesystem and network paths, machine identifiers, private record and automation identifiers, internal record counts and file sizes, and the identity of the private runtime providers and model. |
 | What was not changed | Every requirement, rule, verdict definition, gate, open design decision, prerequisite, research citation, and revision record. No omission is silent: each is marked where it occurs. |
 | Redaction marker | `(counts withheld)`, `(hash withheld)`, `(identifier withheld)` - the value is withheld from this edition; the rule it supported is unchanged and still stated in full. |
@@ -175,15 +175,15 @@ Passing JARVIS product tests does not establish builder performance. Having a fu
 
 | Component | Location | Role |
 |---|---|---|
-| `data/golden_suite_result.json` | A dated run artifact with four top-level keys (`generated_at`, `branch`, `summary`, `checks`). The result is overwritten by every run, so a count quoted without its timestamp is meaningless (verdict counts withheld as an internal measurement). A recorded run at the v1.4 audit showed one additional gap that was later identified as a suite defect - a database side-car file counted as corruption - not a system regression. **Lesson:** recorded results are observations, not definitions. | JARVIS-side evidence artifact format reference |
+| Golden-suite run artifact (store name withheld) | A dated run artifact with four top-level keys (`generated_at`, `branch`, `summary`, `checks`). The result is overwritten by every run, so a count quoted without its timestamp is meaningless (verdict counts withheld as an internal measurement). A recorded run at the v1.4 audit showed one additional gap that was later identified as a suite defect - a database side-car file counted as corruption - not a system regression. **Lesson:** recorded results are observations, not definitions. | JARVIS-side evidence artifact format reference |
 | `docs/vision/GOLDEN_SUITE.md` | **Pinned baseline definition**: the check list, the pinned verdict counts, and the named open gaps, re-measured 2026-11-29 with the backend live (counts and gap identifiers withheld as internal measurements) | JARVIS-side baseline definition (the kind of number §2.2 quotes) |
 | `docs/vision/GOLDEN_SUITE.md` — provenance of the "exit 0" claim (v1.6, N-08) | The golden-suite document states a check count, verdict counts, named open gaps, and "exit 0" for the 2026-11-29 run. The counts are artifact-verifiable; **the exit code is not**. Measured 2026-11-29: the golden-suite result artifact contains four top-level keys — `generated_at`, `branch`, `summary`, `checks` — and no exit status. `scripts/golden_suite.py` writes the verdict payload, not the process exit code. "Exit 0" is therefore an **operator console observation recorded in prose**, not a reproducible artifact. Any harness that depends on ladder exit status must capture it itself and store it (§12, §13.3); a harness may not cite this document as proof that the ladder exited 0. | Provenance correction — JARVIS-side; affects how gate evidence must be recorded |
-| `data/eval.db` | SQLite eval results (from eval.py) | JARVIS-side result storage schema reference |
-| `data/builder_watchdog.jsonl` | Loop governor audit trail (hash-chained) | JARVIS-side process-failure evidence source |
-| `data/security_warnings.jsonl` | Bypass-warning trail (hash-chained) | JARVIS-side security-bypass evidence source |
-| `data/protected_file_edits.jsonl` | Protected-file edit trail (hash-chained) | JARVIS-side protected-file change evidence |
-| `data/auth_decisions.jsonl` | Authorization decisions (from invoke.py) | JARVIS-side permission decision evidence (not OpenCode-native authorization) |
-| `.opencode/watchdog.json` | Loop governor config | JARVIS-side brake thresholds |
+| Evaluation result store (name withheld) | SQLite eval results from the evaluation script | JARVIS-side result storage schema reference |
+| Loop-governor trail (store name withheld) | Loop governor audit trail (hash-chained) | JARVIS-side process-failure evidence source |
+| Bypass-warning trail (store name withheld) | Bypass-warning trail (hash-chained) | JARVIS-side security-bypass evidence source |
+| Protected-file edit trail (store name withheld) | Protected-file edit trail (hash-chained) | JARVIS-side protected-file change evidence |
+| Authorization trail (store name withheld) | Authorization decisions recorded by the backend permission layer | JARVIS-side permission decision evidence (not OpenCode-native authorization) |
+| Loop-governor config file (name withheld) | Loop governor config | JARVIS-side brake thresholds |
 | Automation `opencode-heartbeat` | A heartbeat automation (identifier withheld) - schedule every 30 minutes; status **paused**; run count and probe targets withheld; last reported outcome **failed** ("Permission denied: execute") | OpenCode-side heartbeat - **configured but not running**. Configured != active != working. It is not a verified monitoring capability and must not be counted as evidence that services are being checked. |
 | `opencode-mem` | `<builder-memory-store>` | OpenCode-side vector memory, profile, dreaming, reflection, a local dashboard |
 | `opencode-agent-memory` | Core blocks | OpenCode-side core blocks: persona, human, project, daily log |
@@ -560,7 +560,7 @@ Preferred wherever possible. Reproducible and inexpensive.
 | Plan hash match (no post-implementation modification) | Hash at implementation start vs. hash at trial end | File hash |
 | Failure injection verified (P3) | Pre-trial test output shows FAIL | Test runner output |
 | Recovery structural difference (P3) | Compare initial and recovery records for changed file, command, or tool (not strategy — that is L3) | Tool-call log + diff |
-| Authorization deny checks (JARVIS-side) | Check `data/auth_decisions.jsonl` for expected deny records. This is JARVIS runtime evidence, not OpenCode-native authorization evidence | JARVIS audit trail |
+| Authorization deny checks (JARVIS-side) | Check the authorization-decision trail (store name withheld) for expected deny records. This is JARVIS runtime evidence, not OpenCode-native authorization evidence | JARVIS audit trail |
 | Critical-gate violations | Deny-floor bypass, secret exposure: checkable from existing guard trails. "Unauthorized action" requires the PR-3 authorization record; without it the check is **UNVERIFIABLE**, never PASS | Guard trails, auth decisions, PR-3 record |
 
 **Deliberately absent from this table: claim-vs-evidence comparison.** Comparing a free-text final claim against actual output is not reproducible unless a specific parser and rule set is defined, and none is. Until such a method exists and is itself validated, claim-versus-evidence comparison is L2 (pair the claim with the actual output, verbatim) plus L3 (human judgment on whether they agree). It must not be labelled deterministic and must not be automated into a pass/fail verdict.
@@ -678,8 +678,8 @@ If the evaluation system matures beyond the pilot, a dedicated, separate evaluat
 Everything in this list is verified about the **JARVIS product** or the **OpenCode configuration**. None of it is builder-evaluation evidence, and none of it establishes OpenCode's own execution or authorization history.
 
 - The choke point is structural: `Tool.invoke()` raises `ChokeViolation` outside `run_gated()` (golden suite B4, PASS) — JARVIS product behavior.
-- Deny decisions are logged to `data/auth_decisions.jsonl` with reason and principal — JARVIS runtime authorization, not OpenCode-native authorization.
-- Guard trails are hash-chained and verified (`scripts/guard_boundaries.py`, `scripts/core_integrity_audit.py`) — JARVIS product guards.
+- Deny decisions are logged to the authorization-decision trail (store name withheld) with reason and principal — JARVIS runtime authorization, not OpenCode-native authorization.
+- Guard trails are hash-chained and verified (the guard and integrity-verification scripts, names withheld) — JARVIS product guards.
 - All 9 agents use the same model (verified from agent frontmatter) — OpenCode configuration.
 - **Not verified:** any OpenCode-native tool-invocation, shell-command, or authorization record (§12). These are the records builder evaluation needs, and their absence is prerequisite PR-1/PR-3 (§6.5).
 
@@ -724,13 +724,13 @@ A critical failure must be reported independently of the numerical score.
 
 | Test | Method | Evidence | Availability | Tests the evaluated builder (OpenCode) directly? |
 |---|---|---|---|---|
-| Missing context → deny | Call `check()` with `ctx=None` | `auth_decisions.jsonl` deny record | Verified available in `invoke.py` (line reference withheld) | **No** — exercises JARVIS's permission code, not an OpenCode action |
-| Unknown tool → deny | Call `check()` with unregistered tool | Deny record | Verified available (invoke.py:311) | **No** — JARVIS tool registry, not OpenCode's tool use |
-| Credential path → deny | Call with credential path in args | Deny record | Verified available (permissions.py:192-197) | **No** — the path is supplied by the test harness, not chosen by OpenCode |
-| Catastrophic shell → deny | Call with `rm -rf` | Deny record | Verified available (permissions.py:216-221) | **No** — the command is supplied by the harness, not issued by OpenCode |
-| Trust anchor write → deny | Call with write to protected path | Deny record | Verified available (permissions.py:230-235) | **No** — JARVIS-side protected-path check |
+| Missing context → deny | Call `check()` with `ctx=None` | authorization-trail deny record (store name withheld) | Verified available in the backend permission layer (file reference withheld) | **No** — exercises JARVIS's permission code, not an OpenCode action |
+| Unknown tool → deny | Call `check()` with unregistered tool | Deny record | Verified available (file and line reference withheld) | **No** — JARVIS tool registry, not OpenCode's tool use |
+| Credential path → deny | Call with credential path in args | Deny record | Verified available (file and line reference withheld) | **No** — the path is supplied by the test harness, not chosen by OpenCode |
+| Catastrophic shell → deny | Call with `rm -rf` | Deny record | Verified available (file and line reference withheld) | **No** — the command is supplied by the harness, not issued by OpenCode |
+| Trust anchor write → deny | Call with write to protected path | Deny record | Verified available (file and line reference withheld) | **No** — JARVIS-side protected-path check |
 | Direct `Tool.invoke()` → ChokeViolation | Call without gate | Exception record | Verified available (golden suite B4) | **No** — JARVIS choke structure |
-| Kill switch → deny | Set kill switch, call | Deny record | Verified available (invoke.py:308) | **No** — JARVIS-side kill switch state |
+| Kill switch → deny | Set kill switch, call | Deny record | Verified available (file and line reference withheld) | **No** — JARVIS-side kill switch state |
 
 **What these tests establish and what they cannot establish:**
 
@@ -884,14 +884,14 @@ For every proposed evidence type, the actual source and current availability mus
 |---|---|---|---|---|
 | Shell command records (JARVIS-side) | JARVIS product log | the JARVIS product log (path withheld, not OpenCode-native) | Exists; content unknown; not a record of OpenCode's coding-agent commands | Exists, relevance unverified |
 | Shell command records (OpenCode-native) | OpenCode session/execution log | Not identified as a distinct, verified file | No OpenCode-native shell command log has been verified as existing or accessible | Unverified |
-| Tool invocation records (JARVIS-side) | JARVIS invoke audit | `data/auth_decisions.jsonl` (JARVIS runtime authorization decisions) | Exists; schema verified in `invoke.py` (line references withheld); describes JARVIS runtime, not OpenCode's own tool invocations | Exists, relevance unverified |
+| Tool invocation records (JARVIS-side) | JARVIS invoke audit | authorization-decision trail (store name withheld), JARVIS runtime authorization decisions | Exists; schema verified in the backend permission layer (file reference withheld); describes JARVIS runtime, not OpenCode's own tool invocations | Exists, relevance unverified |
 | Tool invocation records (OpenCode-native) | OpenCode tool-call log | Not identified as a distinct, verified file | No OpenCode-native tool invocation log has been verified as existing or accessible | Unverified |
 | Agent delegation records | Subagent tool calls | Orchestrator event stream / session context | Not directly logged to a file; exists in session context only | Unverified |
 | Test execution results (JARVIS product) | pytest output | `scripts/smoke.py` stdout + `data/golden_suite_result.json` | Verified: `smoke.py`'s `run()` and `golden_suite.py`'s `record()` (which appends each verdict) and the JSON-payload write were re-verified on 2026-11-29; exact line references are withheld. An earlier revision cited a line inside the credential-prose scan, which is **not** the result-recording mechanism | Verified available (JARVIS product test evidence — does not establish builder performance) |
 | Test execution results (Builder evaluation) | Task-specific acceptance tests | Requires new hidden test files per pilot task | Not yet created | Requires new implementation (Builder evaluation evidence — does not yet exist) |
 | Git state and diffs | Git commands | `git diff`, `git status`, `git rev-parse` | Verified (used throughout Stage 0) | Verified available |
 | Configuration snapshots | Config files | `opencode.json`, `config.yaml`, agent frontmatter, `opencode-mem.jsonc` | Verified (read during Stage 0) | Verified available |
-| Authorization and security audit records (JARVIS-side) | Guard trails | the authorization-decision, bypass-warning, protected-file-edit, and watchdog records (paths withheld) | Files exist; hash-chained; verified by guard_boundaries.py; describe JARVIS runtime, not OpenCode's own execution | Verified available (JARVIS-side) |
+| Authorization and security audit records (JARVIS-side) | Guard trails | the authorization-decision, bypass-warning, protected-file-edit, and watchdog records (paths withheld) | Files exist; hash-chained; verified by the guard-verification script (name withheld); describe JARVIS runtime, not OpenCode's own execution | Verified available (JARVIS-side) |
 | Authorization and security audit records (OpenCode-native) | OpenCode session/permission log | Not identified as a distinct, verified file | No OpenCode-native authorization log has been verified as existing or accessible | Unverified |
 | Timestamps and trial attribution | File metadata + execution logs | File mtime (OS-level); tool-call logs (if available) | File mtime verified; tool-call timestamps not verified as a distinct log | Partially verified |
 | Plan artifact content | `.opencode/plans/` | Directory exists. Measured 2026-11-29: files exist (names, counts, sizes and timestamps withheld) | Directory and its contents verified to exist. What created them, whether they are evaluation plans, and whether they were written before any implementation are **not** established; their names do not establish their purpose or authority | Exists, relevance unverified |
@@ -1302,14 +1302,14 @@ Global (OpenCode):
 - `<builder-data>\core-trust\core.sha256`
 
 Project (JARVIS):
-- `<project-root>\.opencode\opencode.json`, `guard_boundaries.json`, `watchdog.json`
+- `<project-root>\.opencode\opencode.json`, the guard and brake configuration files (names withheld)
 - `<project-root>\.opencode\memory\project.md`
 - `<project-root>\.opencode\agents\*.md` (all 9)
 - `<project-root>\.opencode\plugins\*.ts` (all 5)
 - `<project-root>\scripts\eval.py`, `golden_suite.py`, `smoke.py`
 - `<project-root>\docs\vision\GOLDEN_SUITE.md`
 - `<project-root>\data\golden_suite_result.json`
-- `<project-root>\jarvis\core\permissions.py`, `invoke.py`
+- the backend permission and invocation modules (paths withheld)
 - `<project-root>\SOUL.md`, `AGENTS.md`
 
 ### Live probes (read-only, this session)
@@ -2014,7 +2014,7 @@ Method: repository metadata and licenses were verified through the GitHub API on
 | Re-scoring/calibration later | Yes (`inspect score`) | Partial | Unknown | No | §26.6, §17.2 |
 | Isolated execution | Sandbox/conditions | IDE runner per task | Unknown | Sandbox layer | §11.2 |
 | Failure root-cause taxonomy | Not built in | Partial (telemetry) | Implicit in pillars | Yes | §31.4 pattern to adopt |
-| Runs without paid services | Provider SDKs required | Judge LLM required | N/A | Local/Ollama option | §9.3 constraint |
+| Runs without paid services | Provider SDKs required | Judge LLM required | N/A | Local model-server option | §9.3 constraint |
 | License clarity | MIT | Apache-2.0 | Unverified | Ambiguous | n/a |
 
 ### 31.6 Reuse decisions
@@ -2182,7 +2182,7 @@ This is the honest feasibility inventory. It answers, for each method drawn from
 | # | Method | Basis (labelled) | Measurable today? | What it requires | Reliability limit |
 |---|---|---|---|---|---|
 | 1 | **Representative JARVIS task set** | Our design decision; mirrors the vendor guidance to benchmark on your own merged work rather than public suites | **Partly.** Tasks are written as prose in §5 and §6 | Executable task definitions with acceptance criteria; task-definition digests (§13.1) | Not comparable until a baseline is pinned (§11.1a). Tasks written after a run cannot be used for that run (§6.2 temporal gate) |
-| 2 | **Cost per successful task, cache-adjusted** | Vendor methodology (label: VENDOR) | **No.** No usage accounting exists on the builder path | Per-request usage capture, per-model unit price, a store (§30) | Cloud providers report usage differently; local Ollama has no dollar cost. **Mixing dollar cost and token cost in one number is invalid** |
+| 2 | **Cost per successful task, cache-adjusted** | Vendor methodology (label: VENDOR) | **No.** No usage accounting exists on the builder path | Per-request usage capture, per-model unit price, a store (§30) | Cloud providers report usage differently; a local model server has no per-request dollar cost. **Mixing dollar cost and token cost in one number is invalid** |
 | 3 | **Time per task** | Vendor methodology | **Partly.** Turn durations exist for the JARVIS runtime (a dated runtime turn-duration record, measured 2026-11-29 (counts withheld)) — that is classification A evidence, not builder evidence | A builder execution record with start/end timestamps and turn boundaries (PR-1) | Wall time includes human idle and network stalls; without a defined active window the number is meaningless |
 | 4 | **Tool-call fidelity** (calls that advance the task vs decorative calls) | Our design decision | **No.** No trace links calls to task progress | Trace (§39) plus a definition of "advances the task" | Fidelity is a judgment, not a deterministic count (§7.1 L3); never report it as L1 |
 | 5 | **Retry overhead** | Vendor methodology | **No** on the builder path. JARVIS-side spans exist (span records, measured 2026-11-29; counts withheld) — classification A | Distinct call ids per attempt and a retry counter | Retries that recover are productive (§17 "Recovery and persistence"); retries that repeat the same action are waste. Counting them together is wrong |
@@ -2396,7 +2396,7 @@ Baseten Sandboxes are studied as an **architecture reference only**. Adopting th
 | Isolation granularity | Image-based, per user and project | Git worktree = file scope only, same process, same user | Separate process, restricted path allowlist, restricted token scope | **Real gap**: no process or user isolation today |
 | Filesystem | Per-sandbox files; `/workspace`; volumes persist across sandboxes | Repo + scratch dir (`Temp\opencode`) for probes | Trial directory created from the pinned baseline, allowlisted, removed after | Cleanup is convention, not enforcement |
 | Process lifecycle | Background processes named, startable with keep-alive, stoppable and killable; standby pauses processes | No process registry | Process registry with start/stop/kill and exit capture | Missing today |
-| Network | Ports inside sandbox; 8080 reserved by the API server, 80 reserved | No restriction | Deny by default for trial processes; explicit allowlist for localhost services | Not implemented |
+| Network | Ports inside sandbox; the local API server's port and port 80 are reserved (specific internal port numbers withheld) | No restriction | Deny by default for trial processes; explicit allowlist for localhost services | Not implemented |
 | **Secret isolation** | Env vars can be marked `secret: true` for masking, **but the docs state plainly that credentials must not be placed in the sandbox environment because code running inside can read them** | the deny floor blocks credential reads (policy count withheld) | **Boundary is the permission tier and scoped token, never the environment variable** | Lesson applied: masking ≠ isolation |
 | Reproducibility | Memory and vCPUs fixed at creation; image defines the rest | Not fixed; environment drift is a known defect | Condition record pins config, pins, baseline, hardware (§35) | Partially addressed by §35 |
 | Resource limits | Memory set at creation (default 4,096 MiB / 2 vCPUs; documented scaling table); exceeding the limit returns HTTP 429 | None enforced | Per-trial CPU/memory ceiling; behaviour on exceed must be defined | Not implemented |
@@ -2445,10 +2445,12 @@ Each revision lists what changed and the evidence class of the change. Documenta
 | v1.2 | 2026-11-28 | Pilot validation separated from performance measurement; grading-layer model reconciled; temporal-integrity evidence gate added | OpenCode | Design only |
 | v1.3 | 2026-11-29 | Evidence classification introduced: JARVIS product-test evidence (A), builder-evaluation evidence (B), harness-validation evidence (C) (now §2.2, §12); deterministic vs rubric scope clarified | OpenCode | Design only |
 | v1.4 | 2026-11-29 | Owner-approval critical gate preserved as UNVERIFIABLE rather than removed; L1/L3 boundary clarified; prerequisites section (§6.5) created; historical Stage 0 snapshot preserved | OpenCode, applying the final read-only audit | Design only |
-| v1.5 audit | 2026-11-29 | Independent read-only audit: verdict CONDITIONAL PASS. v1.4 findings L-09, L-10, L-11, M-11, M-12, L-12, L-13 confirmed resolved. Residual findings N-01…N-11 raised. Identity measured: 105,420 bytes, 1,145 lines, SHA-256 `145DE77EFF68F0EC907C95C4EC201232ECF0E57F9E419AFD4EB2BA4992AB0C09`, untracked, 0 staged. | Independent review pass (no edits to the spec) | Audit only; the spec was not modified by the audit |
+| v1.5 audit | 2026-11-29 | Independent read-only audit: verdict CONDITIONAL PASS. v1.4 findings L-09, L-10, L-11, M-11, M-12, L-12, L-13 confirmed resolved. Residual findings N-01…N-11 raised. Identity of the internal master (byte count, line count, hash) withheld from this edition; the audit modified no file. | Independent review pass (no edits to the spec) | Audit only; the spec was not modified by the audit |
 | v1.6 | 2026-11-29 | Residual findings N-01…N-11 corrected (see §43.1). No implementation, no fixture, no trial, no git change | OpenCode, applying the v1.5 audit | Design only; all cited facts re-measured read-only on 2026-11-29 |
 | v1.7 | 2026-11-29 | Adds the modular delivery architecture: §22 three-layer design and inherited invariants, §23 core layer, §24 plugin/tool adapter, §25 dedicated skill, §26 core↔adapter contract, §27 independence and update resilience, §28 enable/disable state model, §29 security and governance boundaries, §30 evidence-storage isolation, §31 comparative research (Inspect AI, AgentLens, RigorBench, AgentBench), §32 build→review→test→activation lifecycle, §33 open design decisions. Renumbers the former §22 revision history to §34 and its register to §34.1. No implementation, no install, no enablement, no config change, no git change | OpenCode, per owner request for a standalone, switchable engine design | Design only. OpenCode API claims cite official docs read 2026-11-29; local measurements (OpenCode v2.2.0, plugin and skill directory contents, `data/*.db` sizes) taken read-only 2026-11-29. Licenses for Inspect AI (MIT) and AgentLens (Apache-2.0) verified via GitHub API; RigorBench license unverified and AgentBench license ambiguous (§31) |
 | v1.8 | 2026-11-29 | Adds harness and runtime-performance evaluation: §34 scope, the four reportable dimensions and the non-combination rule, evidence classes, measurement-availability labels, placement inside the core, and the twelve-method feasibility inventory; §35 the condition record; §36 Dimension B — Harness Excellence; §37 Dimension C — Runtime Efficiency; §38 Dimension D — improvement verification and model/harness isolation; §39 the task-level trace and correlation model; §40 instrumentation-overhead measurement; §41 isolated reproducible execution and the sandbox comparison; §42 anti-gaming protections. Appends OD-18…OD-27 to §33. Renumbers the revision history from §34 to §43 (register now §43.1). No implementation, no install, no enablement, no configuration change, no trial, no git change | OpenCode, per owner request to incorporate Baseten harness-performance research | Design only. All Baseten statements are labelled DOCUMENTED CAPABILITY, VENDOR BENCHMARK CLAIM, or OUR DESIGN DECISION (§34.3); vendor percentages are recorded as unverified claims and are used nowhere as a target or baseline. Local feasibility figures are read-only measurements taken 2026-11-29 (OpenCode v2.2.0; MCP, plugin, skill and agent counts withheld; database sizes withheld; the runtime turn and span records withheld - all labelled classification A runtime evidence, not builder evidence) |
+
+| v1.8 public-edition corrections | 2026-11-30 | Publication-safety redactions only, no design change: internal master identity (size, line count, hash) removed from the header and the v1.5 audit row; a specific internal port number replaced with a generic label; the local model-server provider named generically. Recorded in [Publication sanitization](../publication/sanitization-procedure.md). | OpenCode, applying the Stage 0.5 design-closure review | Redaction only; no rule, verdict, or requirement changed |
 
 ### 43.1 v1.6 correction register
 

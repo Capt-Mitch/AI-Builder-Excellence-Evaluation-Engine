@@ -47,6 +47,11 @@ docs/
   audits/
     specification-audit-history.md
     measurement-feasibility-assessment.md
+    stage-0.5-design-closure-review.md
+  publication/
+    sanitization-procedure.md
+    document-inventory.md
+    collaboration-workflow.md
 
 project/
   status.md
@@ -54,7 +59,7 @@ project/
   decisions.md
 ```
 
-Start with the specification. The other files are extracts of its registers (open decisions, audit findings, lifecycle stages) so that a reader can navigate the design without reading 2,477 lines.
+Start with the specification. The other files are extracts of its registers (open decisions, audit findings, lifecycle stages) so that a reader can navigate the design without reading 2,478 lines.
 
 ---
 
@@ -72,7 +77,7 @@ Start with the specification. The other files are extracts of its registers (ope
 
 The authoritative edition of the specification is an internal document. What is published here is a **sanitized public edition**: private filesystem paths, machine names, network endpoints, record identifiers, internal record counts and file sizes, and the identity of the private runtime providers and model are replaced with generic labels or explicit `(withheld)` markers. Every requirement, rule, verdict definition, gate, prerequisite, open decision, citation, and revision record is preserved. No omission is silent — each is marked where it occurs.
 
-The provenance table (internal source version, byte/line identity, and SHA-256 of the internal source) is in the specification header.
+The specification header states the internal source version and date. The internal master's byte count, line count, and hash are deliberately **not** published: publishing them would let anyone fingerprint the private master. The scan that supports this claim, the exact token list it uses, every hit and its disposition, and the scan's blind spots are published in [Sanitization procedure](docs/publication/sanitization-procedure.md). The full document inventory, including which internal documents are deliberately not published, is in [Document inventory](docs/publication/document-inventory.md).
 
 Citations of the form `docs/...` or `<project-root>\scripts\...` name internal project files. They are not published here, so those links cannot be resolved in this repository.
 
@@ -81,6 +86,14 @@ Citations of the form `docs/...` or `<project-root>\scripts\...` name internal p
 ## License
 
 **No license has been chosen.** The owner has not selected a licence for this design, so none is published. Until one is chosen, the design in this repository remains all rights reserved by its owner. Do not assume any permission to reuse, redistribute, or fork.
+
+---
+
+## How this repository is maintained
+
+ChatGPT contributes design text. OpenCode verifies every factual claim against a measured artifact, applies the redaction pass, commits, and reports the remote-verified commit hash. The owner approves. The process is written out in [Collaboration and synchronisation workflow](docs/publication/collaboration-workflow.md).
+
+The most recent review of the design is the [Stage 0.5 design closure review](docs/audits/stage-0.5-design-closure-review.md). Its verdict: the design is **conditionally ready as a design and not ready for Stage 1**; ten internal contradictions and one hard prerequisite (PR-3) remain open.
 
 ---
 

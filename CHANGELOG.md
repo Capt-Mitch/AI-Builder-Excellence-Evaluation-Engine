@@ -2,6 +2,18 @@
 
 Every revision of this specification is documentation-only: no code, fixture, script, database, worktree, trial, configuration change, or runtime behaviour is created or changed by any of these entries. Dates are the dates the revision was written, not the date anything was implemented.
 
+## 2026-11-30 — publication integrity corrections (design documents only)
+
+No design rule changed. What changed is the record of what was published and how it was verified:
+
+- Published the **Stage 0.5 design closure review** (`docs/audits/stage-0.5-design-closure-review.md`): PR-3 shown to be unsatisfiable with builder-native mechanisms, ten internal contradictions in v1.8, a four-option comparison for the authorization mechanism, version drift measured (2.2.0 installed against 2.4.3 published), and fifteen owner decisions.
+- Published the **sanitization procedure** with the exact 60-token list, the disposition of every hit, and the scan's blind spots. The earlier scan claims (65/48, 60/54, 54 tokens) are superseded as unreproducible.
+- Published the **document inventory** and the **collaboration workflow**.
+- Redacted from the specification: the internal master's identity (bytes, lines, hash) in the header and the §43 audit row, one internal record count, a specific internal port, the local model-server provider name, internal `file:line` citations, and private data-store names.
+- Re-measured the published specification: 251,165 bytes, 2,478 newlines, 0 CR.
+
+Nothing was implemented, installed, enabled, configured, tested, or run. No stage was authorized.
+
 ## v1.8 — 2026-11-29 (current)
 
 Adds harness and runtime-performance evaluation:

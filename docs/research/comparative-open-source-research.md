@@ -23,7 +23,7 @@ Surveyed during the design of the engine (§31, §34.1, §34.3). Reading a proje
 | Re-scoring/calibration later | Yes (`inspect score`) | Partial | Unknown | No | §26.6, §17.2 |
 | Isolated execution | Sandbox/conditions | IDE runner per task | Unknown | Sandbox layer | §11.2 |
 | Failure root-cause taxonomy | Not built in | Partial (telemetry) | Implicit in pillars | Yes | §31.4 pattern to adopt |
-| Runs without paid services | Provider SDKs required | Judge LLM required | N/A | Local/Ollama option | §9.3 constraint |
+| Runs without paid services | Provider SDKs required | Judge LLM required | N/A | Local model-server option | §9.3 constraint |
 | Licence clarity | MIT | Apache-2.0 | Unverified | Ambiguous | n/a |
 
 ## The gap all four leave open

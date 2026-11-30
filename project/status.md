@@ -1,20 +1,21 @@
 # Project status
 
-**Last updated: 2026-11-29**
+**Last updated: 2026-11-30**
 
 | Item | State |
 |---|---|
-| Specification version | v1.8 (43 sections, 2,477 lines in the published edition) |
-| Lifecycle stage | Stage 0 complete — design written and independently audited |
+| Specification version | v1.8 (43 sections, 2,478 lines in the published edition; public-edition corrections applied 2026-11-30) |
+| Lifecycle stage | Stage 0 complete; Stage 0.5 design closure reviewed — verdict: conditionally ready as a design, **not ready for Stage 1** |
 | Stage 1 (authorization to build) | **Not granted** |
 | Implementation | None. No core, adapter, skill, store, fixture, or test exists |
 | Activation | None. Nothing is installed, enabled, configured, or connected |
 | Baseline | **Not pinned.** No builder baseline exists; commit observations in the spec are dated observations, not approved baselines |
 | Builder performance data | **None measured.** No evaluation of the builder has ever been performed |
 | Blocking prerequisite | **PR-3** — observable owner-approval decisions — UNVERIFIABLE |
-| Open design decisions | 27 (OD-01 … OD-27); OD-05 and OD-14 are blocking |
+| Open design decisions | 27 (OD-01 … OD-27). The Stage 0.5 review classifies **21 as blocking** and 6 as non-blocking; OD-11 is resolved and OD-05 is answered negatively |
 | Licence | Not chosen. No LICENSE file is published |
-| Repository visibility | Public |
+| Repository visibility | Public (owner decision; unchanged) |
+| Internal contradictions in the specification | **10** open, listed in the Stage 0.5 review §10 |
 
 ## The blocking condition, stated plainly
 
@@ -42,12 +43,14 @@ Zero of the L1 deterministic gates are operational for builder evaluation.
 | Claim | Status |
 |---|---|
 | The specification is internally consistent (contiguous sections, resolvable cross-references, well-formed tables) | Verified by automated structural check of the published edition |
-| The published edition contains no private identifiers | Verified by a 54-token scan of all 15 committed files: 0 hits. Generic terms retained after individual review are listed in the audit history |
+| The published edition contains no identifier from the published token list, except those explicitly dispositioned as retained | Verified by the 2026-11-30 scan of all 18 files in the repository using the 60-token list and 6 pattern classes published in the sanitization procedure. Earlier claims of "54", "60", "65", and "48" token passes are superseded: no token list was published with them |
 | The design works | **Unverified.** Nothing has been built or run |
 | The surveyed prior projects' licences | Verified where a repository exists; RigorBench unverified, AgentBench ambiguous |
 | Vendor performance numbers | Unverified vendor claims about their own platform; used nowhere as targets |
 
 ## Open items
+
+0. Whether the project name "JARVIS" should appear in a public repository at all (owner decision; the README currently names it).
 
 1. Licence choice (owner decision).
 2. PR-3 resolution — design, implementation, independent verification.
